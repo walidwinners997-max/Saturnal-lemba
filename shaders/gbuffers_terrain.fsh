@@ -12,9 +12,9 @@ uniform vec3 sunPosition;
 uniform mat4 gbufferModelViewInverse;
 uniform vec3 fogColor;
 
-#define WARM_SUNLIGHT // [true false] Golden warm sunlight & directional shading
-#define SUN_STRENGTH 1.15 // [0.8 1.0 1.15 1.3 1.5]
-#define FOG_DENSITY 0.004 // [0.0 0.002 0.004 0.008]
+#define CRISP_LIGHTING // [true false] Sharp Iteration-style directional lighting & high contrast
+#define SUN_STRENGTH 1.25 // [0.9 1.1 1.25 1.4 1.6]
+#define FOG_DENSITY 0.003 // [0.0 0.0015 0.003 0.006]
 
 void main() {
     vec4 color = texture2D(texture, texcoord) * glcolor;
@@ -22,16 +22,18 @@ void main() {
 
     vec3 light = texture2D(lightmap, lmcoord).rgb;
 
-    #ifdef WARM_SUNLIGHT
+    #ifdef CRISP_LIGHTING
     vec3 sunDir = normalize(mat3(gbufferModelViewInverse) * sunPosition);
-    float dayFactor = clamp(sunDir.y * 2.5 + 0.35, 0.0, 1.0);
-    float ndotl = max(dot(worldNormal, sunDir), 0.0);
+    float dayFactor = clamp(sunDir.y * 2.6 + 0.32, 0.0, 1.0);
+    float ndotl = dot(worldNormal, sunDir);
 
-    float shade = mix(0.68, 1.15 * SUN_STRENGTH, ndotl) * mix(0.85, 1.0, dayFactor);
-    vec3 warmTint = mix(vec3(0.85, 0.90, 1.05), vec3(1.06, 0.98, 0.88), dayFactor);
+    // Sharp Iteration-inspired sunlit vs shadow face contrast
+    float litMask = smoothstep(-0.08, 0.25, ndotl) * clamp(lmcoord.y * 1.35 - 0.25, 0.0, 1.0);
+    float shade = mix(0.54, 1.22 * SUN_STRENGTH, litMask) * mix(0.88, 1.0, dayFactor);
+    vec3 warmTint = mix(vec3(0.82, 0.88, 1.08), vec3(1.08, 0.99, 0.88), litMask * dayFactor);
 
-    float torchLight = clamp(lmcoord.x * 1.1 - 0.1, 0.0, 1.0);
-    vec3 torchColor = vec3(1.0, 0.68, 0.35) * torchLight * torchLight * 0.45;
+    float torchLight = clamp(lmcoord.x * 1.12 - 0.1, 0.0, 1.0);
+    vec3 torchColor = vec3(1.0, 0.65, 0.30) * torchLight * torchLight * 0.52;
 
     color.rgb *= light * shade * warmTint + torchColor;
     #else
