@@ -17,7 +17,10 @@ uniform mat4 gbufferModelView;
 uniform mat4 gbufferModelViewInverse;
 uniform mat4 gbufferProjection;
 
-#define WATER_SSR // [true false] Screen-Space Reflections of mountains, trees, and builds
+#define WATER_SSR // [true false]
+#define WATER_PLANAR // [true false]
+#define WATER_CAUSTICS // [true false]
+#define WATER_REFLECTION 0.85 // [0.4 0.65 0.85 0.98]
 
 vec3 viewToScreen(vec3 viewPos) {
     vec4 clip = gbufferProjection * vec4(viewPos, 1.0);
@@ -40,27 +43,28 @@ void main() {
     float dayFactor = clamp(sunDir.y * 2.6 + 0.32, 0.0, 1.0);
     float nightFactor = 1.0 - dayFactor;
 
+    vec3 reflectedColor = vec3(0.05, 0.25, 0.45);
+    #ifdef WATER_PLANAR
     vec3 dayRefl = mix(vec3(0.55, 0.78, 0.98), vec3(0.12, 0.38, 0.86), clamp(reflDir.y, 0.0, 1.0));
     vec3 nightRefl = vec3(0.015, 0.025, 0.065);
-
     if (nightFactor > 0.05) {
         vec3 saturnCenter = normalize(vec3(-sunDir.x * 0.85 + 0.25, max(0.16, -sunDir.y * 0.92), -sunDir.z * 0.85 - 0.35));
         float saturnReflDot = max(dot(normalize(reflDir), saturnCenter), 0.0);
         nightRefl += vec3(0.95, 0.82, 0.55) * pow(saturnReflDot, 140.0) * nightFactor * 1.5;
     }
-
-    vec3 reflectedColor = mix(nightRefl, dayRefl, dayFactor);
+    reflectedColor = mix(nightRefl, dayRefl, dayFactor);
+    #endif
 
     #ifdef WATER_SSR
-    if (waterDist < 72.0) {
+    if (waterDist < 68.0) {
         vec3 viewPos = (gbufferModelView * vec4(worldPos, 1.0)).xyz;
         vec3 viewRefl = normalize(mat3(gbufferModelView) * reflDir);
         vec3 rayPos = viewPos;
-        float stepLen = 0.85;
+        float stepLen = 0.95;
 
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 8; i++) {
             rayPos += viewRefl * stepLen;
-            stepLen *= 1.22;
+            stepLen *= 1.25;
             vec3 screenPos = viewToScreen(rayPos);
             if (screenPos.x < 0.01 || screenPos.x > 0.99 || screenPos.y < 0.01 || screenPos.y > 0.99) break;
 
@@ -79,10 +83,14 @@ void main() {
     vec3 halfVec = normalize(sunDir + viewDir);
     float sunSpec = pow(max(dot(rippleNormal, halfVec), 0.0), 160.0) * dayFactor;
 
+    vec3 causticGlow = vec3(0.0);
+    #ifdef WATER_CAUSTICS
     float caustic = pow(0.5 + 0.5 * sin(worldPos.x * 5.0 + frameTimeCounter * 2.0) * cos(worldPos.z * 5.0 - frameTimeCounter * 1.7), 3.0);
-    vec3 waterTint = vec3(0.05, 0.26, 0.42) * light + vec3(0.08, 0.25, 0.35) * caustic * dayFactor * 0.35;
+    causticGlow = vec3(0.08, 0.28, 0.38) * caustic * dayFactor * 0.42;
+    #endif
 
-    vec3 finalWater = mix(waterTint, reflectedColor, clamp(fresnel * 0.85 + 0.16, 0.16, 0.94));
+    vec3 waterTint = vec3(0.05, 0.26, 0.42) * light + causticGlow;
+    vec3 finalWater = mix(waterTint, reflectedColor, clamp(fresnel * WATER_REFLECTION + 0.16, 0.16, 0.94));
     finalWater += vec3(1.0, 0.95, 0.82) * sunSpec * 2.0;
 
     gl_FragData[0] = vec4(finalWater, clamp(0.56 + fresnel * 0.36, 0.56, 0.92));
