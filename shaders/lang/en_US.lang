@@ -1,0 +1,76 @@
+# 7 Colored Profiles
+profile.VERY_LOW=§7Very Low
+profile.LOW=§aLow
+profile.MEDIUM=§eMedium
+profile.HIGH=§6High
+profile.ULTRA=§cUltra
+profile.INSANE=§5Insane
+profile.SATURNAL=§d§lSaturnal
+
+# 8 Main Categories
+screen.PERF_CAT=§ePerformance Settings
+screen.CAMERA_CAT=§dCamera & Post-Processing
+screen.LIGHTING_CAT=§6Lighting & Shadows
+screen.ATMOSPHERE_CAT=§9Atmosphere & Clouds
+screen.MATERIALS_CAT=§bMaterials & PBR
+screen.WATER_CAT=§3Water & Reflections
+screen.COSMIC_CAT=§5Cosmic & The End
+screen.ABOUT_CAT=§aAbout Saturnal Lemba
+
+# Performance Options
+option.MOBILE_FAST_MODE=Mobile GPU Optimizer (Zero-Acne)
+option.RENDER_SCALE_OPT=Shader Distance Optimization
+option.FOLIAGE_WAVING=Waving Foliage & Leaves
+
+# Lighting & Shadows Options
+option.SHADOW_QUALITY=Shadow Mapping (CSM / PCSS)
+value.SHADOW_QUALITY.0=§aOff (Directional Fast)
+value.SHADOW_QUALITY.1=§6CSM Soft Shadows
+value.SHADOW_QUALITY.2=§cCSM + PCSS Penumbra
+option.GI_BOUNCE=Global Illumination / Voxel Bounce
+option.SSAO_ENABLED=Screen-Space Ambient Occlusion (SSAO)
+option.GODRAYS=Volumetric Lighting (Godrays)
+option.SUN_STRENGTH=Sunlight Intensity
+
+# Materials & PBR Options
+option.PBR_SPECULAR=Specular Reflections
+option.ROUGHNESS_SCALE=Roughness Contrast
+option.POM_ENABLED=Parallax Occlusion Mapping (POM)
+option.POM_DEPTH=POM & Normal Relief Depth
+option.SUBSURFACE_SCATTER=Subsurface Scattering (SSS Leaves/Grass)
+
+# Atmosphere & Clouds Options
+option.VOLUMETRIC_CLOUDS=Volumetric Raymarched Clouds
+option.CLOUD_STEPS=Volumetric Cloud Quality
+option.ATMOSPHERIC_SCATTER=Rayleigh & Mie Scattering
+option.FOG_DENSITY=Atmospheric Fog Density
+
+# Water & Reflections Options
+option.WATER_SSR=Screen-Space Reflections (SSR)
+option.WATER_PLANAR=Planar Sky & Saturn Reflection
+option.WATER_WAVES=Animated Water Waves
+option.WATER_CAUSTICS=Underwater Caustics
+option.WATER_REFLECTION=Reflection Intensity
+
+# Camera & Post-Processing Options
+option.TONE_MAPPER=Tone Mapping
+value.TONE_MAPPER.0=ACES Filmic
+value.TONE_MAPPER.1=AgX Punchy
+value.TONE_MAPPER.2=Iteration Crisp
+option.BLOOM_ENABLED=Multi-Stage Bloom
+option.BLOOM_STRENGTH=Bloom Intensity
+option.AUTO_EXPOSURE=Auto Exposure
+option.TAA_SHARPEN=TAA Sharpening
+option.DOF_ENABLED=Depth of Field (DOF)
+option.MOTION_BLUR=Motion Blur
+option.SATURATION=Color Saturation
+
+# Cosmic & The End Options
+option.SATURNAL_SKY=Cassini Saturn & Orbiting Moons
+option.MILKY_WAY=Milky Way Galactic Core
+option.SATURN_SIZE=Saturn Apparent Size
+option.END_BLACK_HOLE=Gargantua Black Hole (The End)
+
+# About Info
+option.AUTHOR_INFO=Created by LemonSs (@mrlemonss-r1i)
+option.VERSION_INFO=Saturnal Lemba v5.0 Cosmic Edition
