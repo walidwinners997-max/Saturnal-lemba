@@ -35,7 +35,8 @@ void main() {
 
     // Gargantua Supermassive Black Hole in The End (worldId == 1, no green screen!)
     #ifdef END_BLACK_HOLE
-    if (worldId == 1 && pixelDepth >= 0.9999) {
+    • if (dot(sunPosition, sunPosition) < 0.01 && pixelDepth >= 0.9999) {
+
         vec4 clipPos = vec4(uv * 2.0 - 1.0, 1.0, 1.0);
         vec4 viewPos = gbufferProjectionInverse * clipPos;
         vec3 worldDir = normalize(mat3(gbufferModelViewInverse) * viewPos.xyz);
@@ -118,12 +119,12 @@ void main() {
 
     // Volumetric Godrays (Overworld only)
     #ifdef GODRAYS
-    if (worldId == 0) {
+    if (dot(sunPosition, sunPosition) > 0.01) {
         vec3 worldSun = normalize(mat3(gbufferModelViewInverse) * sunPosition);
         if (worldSun.y > -0.15) {
             vec4 sunClip = gbufferProjection * vec4(sunPosition, 1.0);
             if (sunClip.w > 0.0) {
-                vec2 sunScreen = (sunClip.xy / sunClip.w) * 0.5 + 0.5;
+                                vec2 sunScreen = (sunClip.xy / sunClip.w) * 0.5 + 0.5;
                 vec2 deltaUV = (uv - sunScreen) * 0.045;
                 vec2 sampleUV = uv;
                 float rayAccum = 0.0;
